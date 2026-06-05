@@ -1,0 +1,148 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --font-serif: 'Instrument Serif', serif;
+  --font-sans: 'Work Sans', sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Noir & Gold */
+  --background: oklch(0.13 0 0);            /* #0d0d0d */
+  --foreground: oklch(0.97 0.01 90);        /* warm white */
+  --ink: oklch(0.18 0 0);                   /* #1a1a1a */
+  --card: oklch(0.16 0 0);
+  --card-foreground: oklch(0.97 0.01 90);
+  --popover: oklch(0.16 0 0);
+  --popover-foreground: oklch(0.97 0.01 90);
+  --primary: oklch(0.78 0.12 86);           /* gold #c9a84c */
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.97 0.01 90);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.72 0.02 90);
+  --accent: oklch(0.88 0.11 88);            /* soft gold #f0d78c */
+  --accent-foreground: oklch(0.13 0 0);
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.97 0.01 90);
+  --border: oklch(0.28 0.01 90 / 50%);
+  --input: oklch(0.28 0.01 90 / 40%);
+  --ring: oklch(0.78 0.12 86);
+  --gold: oklch(0.78 0.12 86);
+  --gold-soft: oklch(0.88 0.11 88);
+  --sidebar: oklch(0.16 0 0);
+  --sidebar-foreground: oklch(0.97 0.01 90);
+  --sidebar-primary: oklch(0.78 0.12 86);
+  --sidebar-primary-foreground: oklch(0.13 0 0);
+  --sidebar-accent: oklch(0.22 0 0);
+  --sidebar-accent-foreground: oklch(0.97 0.01 90);
+  --sidebar-border: oklch(0.28 0.01 90 / 50%);
+  --sidebar-ring: oklch(0.78 0.12 86);
+  --chart-1: oklch(0.78 0.12 86);
+  --chart-2: oklch(0.88 0.11 88);
+  --chart-3: oklch(0.65 0.1 86);
+  --chart-4: oklch(0.5 0.08 86);
+  --chart-5: oklch(0.35 0.04 86);
+}
+
+.dark {
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.97 0.01 90);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-soft) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility gold-divider {
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+  height: 1px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--background);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) 25%, var(--gold) 50%, var(--gold-soft) 75%, var(--gold) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease-out forwards;
+}
